@@ -5,6 +5,7 @@
  */
 class FireworkSystem {
     constructor() {
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.colors = [
             '#FFD700', // Gold
             '#C0C0C0', // Silver
@@ -441,6 +442,7 @@ class FireworkSystem {
     }
 
     celebrateSequence(count = 5, delay = 300, withDrones = false) {
+        if (this.reducedMotion) return;
         // 1. Launch Drone Show (Optional)
         if (withDrones) {
             this.startDroneShowSequence(false);
@@ -456,6 +458,7 @@ class FireworkSystem {
     }
 
     startContinuousShow() {
+        if (this.reducedMotion) return;
         this.isStopping = false;
         this.timeouts = [];
         
@@ -487,6 +490,7 @@ class FireworkSystem {
     }
 
     startRain() {
+        if (this.reducedMotion) return null;
         this.rainInterval = setInterval(() => {
             if (Math.random() < 0.2) {
                 this.createRandomFirework();
@@ -500,6 +504,7 @@ class FireworkSystem {
         if (autoRain) this.startRain();
         if (clickTrigger) {
             document.addEventListener('mousedown', (e) => {
+                if (this.reducedMotion) return;
                 const target = e.target.closest('button') || e.target.closest('a');
                 if (target) {
                     this.createFirework(e.clientX, e.clientY, { particleCount: 20 });

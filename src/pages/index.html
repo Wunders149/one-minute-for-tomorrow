@@ -69,6 +69,9 @@
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-background-dark">
+        Skip to main content
+    </a>
     
     <!-- Background Elements (Global) -->
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -83,6 +86,7 @@
     </div>
 
     <!-- VIEW 1: HOME -->
+    <main id="main-content" class="contents">
     <div id="view-home" class="relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
         <!-- Top Status Bar Area -->
         <div class="z-20 w-full h-12 flex items-center justify-end px-6"></div>
@@ -94,7 +98,7 @@
             </div>
 
             <!-- Countdown -->
-            <div id="countdown" class="mb-8 flex flex-col items-center">
+            <div id="countdown" class="mb-8 flex flex-col items-center" role="timer" aria-live="off" aria-label="Time remaining until 2026">
                 <p id="countdownLabel" class="text-neutral-500 dark:text-white/40 text-sm uppercase tracking-widest mb-4">Time Remaining</p>
                 <div class="flex gap-4 text-center">
                     <div class="flex flex-col min-w-[60px]">
@@ -126,7 +130,7 @@
         <!-- Actions -->
         <div class="z-10 w-full px-6 pb-12 max-w-md mx-auto">
             <div class="flex flex-col gap-4">
-                <button onclick="switchView('landing')" id="startWritingBtn" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
+                <button type="button" onclick="switchView('landing')" id="startWritingBtn" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
                     <span>Start Writing</span>
                 </button>
                 
@@ -141,7 +145,7 @@
     <div id="view-landing" class="hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
         <!-- Top Bar -->
         <div class="z-10 w-full h-12 flex items-center justify-between px-6 mt-4">
-            <button onclick="switchView('home')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
+            <button type="button" aria-label="Back to home" onclick="switchView('home')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
                 <span class="material-symbols-outlined text-neutral-900 dark:text-white">arrow_back</span>
             </button>
         </div>
@@ -159,7 +163,7 @@
         
         <!-- Actions -->
         <div class="z-10 w-full px-6 pb-12 max-w-md mx-auto">
-            <button onclick="switchView('writing')" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
+            <button type="button" onclick="switchView('writing')" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
                 <span>Begin</span>
             </button>
         </div>
@@ -169,7 +173,7 @@
     <div id="view-writing" class="hidden flex h-screen w-full flex-col relative z-20">
         <!-- Top Bar / Timer -->
         <header class="relative z-10 w-full flex items-center justify-between px-4 py-6">
-            <button onclick="switchView('landing')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
+            <button type="button" aria-label="Back to introduction" onclick="switchView('landing')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
                 <span class="material-symbols-outlined text-neutral-900 dark:text-white">arrow_back</span>
             </button>
             <div class="flex flex-col items-center">
@@ -181,7 +185,7 @@
         <!-- Writing Area -->
         <main class="relative z-10 flex-1 flex flex-col w-full px-4 max-w-md mx-auto">
             <div class="flex-1 flex flex-col mt-4">
-                <textarea id="wishInput" class="w-full flex-1 bg-transparent border-none p-4 font-light leading-relaxed text-white/80 placeholder:text-white/20 focus:ring-0 focus:outline-none resize-none caret-primary" placeholder="What is your one wish for tomorrow?" maxlength="200"></textarea>
+                <textarea id="wishInput" aria-label="Your wish for tomorrow" aria-describedby="charCount" class="w-full flex-1 bg-transparent border-none p-4 font-light leading-relaxed text-white/80 placeholder:text-white/20 focus:ring-0 focus:outline-none resize-none caret-primary" placeholder="What is your one wish for tomorrow?" maxlength="200"></textarea>
                 <div class="char-count-bar" id="charCountBar"></div>
             </div>
             
@@ -301,6 +305,7 @@
             </p>
         </div>
     </div>
+    </main>
 
 <script src="../../src/js/api.js"></script>
 <script src="../../src/js/app.js"></script>
@@ -475,7 +480,11 @@
             return;
         }
 
-        if (submitBtn) submitBtn.disabled = true;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving...';
+            submitBtn.setAttribute('aria-busy', 'true');
+        }
 
         wishAPI.createWish(text, false)
             .then(response => {
@@ -489,7 +498,11 @@
                     sessionStorage.setItem('currentWish', JSON.stringify(wish));
                     // Navigate to Visibility View
                     switchView('visibility');
-                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Done';
+                        submitBtn.removeAttribute('aria-busy');
+                    }
                 } else {
                     throw new Error(response.message || 'Failed to save wish');
                 }
@@ -497,7 +510,11 @@
             .catch(error => {
                 console.error('Error saving wish:', error);
                 alert('There was an error saving your wish. Please try again.');
-                if (submitBtn) submitBtn.disabled = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Done';
+                    submitBtn.removeAttribute('aria-busy');
+                }
             });
     }
 

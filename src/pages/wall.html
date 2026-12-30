@@ -81,7 +81,7 @@
         <div class="pointer-events-auto flex items-center gap-3">
             <h2 class="text-xl font-medium tracking-tight text-white/50">Wall of Tomorrow</h2>
         </div>
-        <a href="/src/pages/index.html" class="pointer-events-auto flex items-center justify-center rounded-full w-10 h-10 hover:bg-white/5 transition-colors">
+        <a href="/src/pages/index.html" aria-label="Back to home" class="pointer-events-auto flex items-center justify-center rounded-full w-10 h-10 hover:bg-white/5 transition-colors">
             <span class="material-symbols-outlined text-white/50">arrow_back</span>
         </a>
     </header>
@@ -89,7 +89,8 @@
     <!-- Main Content Container -->
     <main id="mainContainer" class="flex-1 w-full h-full relative px-4 pt-24 pb-24 overflow-y-auto no-scrollbar">
         <!-- Content injected by JS based on date -->
-        <div class="text-center w-full py-20">
+        <div class="text-center w-full py-20" role="status" aria-live="polite">
+            <span class="sr-only">Loading wishes</span>
             <div class="w-6 h-6 border border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
         </div>
     </main>
@@ -105,7 +106,7 @@
                 <span class="material-symbols-outlined text-white text-[24px]">edit_note</span>
                 <span class="text-[9px] uppercase tracking-widest text-white">Write</span>
             </a>
-            <button class="flex flex-col items-center gap-1">
+            <button type="button" aria-current="page" class="flex flex-col items-center gap-1">
                 <span class="material-symbols-outlined text-primary text-[24px]">grid_view</span>
                 <span class="text-[9px] uppercase tracking-widest text-primary">Wall</span>
             </button>
@@ -145,8 +146,8 @@
         }
         
         try {
-            // Fetch ALL wishes (limit: 50000 to ensure everything is caught)
-            const response = await wishAPI.getWishes(true, 50000);
+            // Fetch the bounded latest public wishes for this page.
+            const response = await wishAPI.getWishes(true, 500);
             if (!response.success) throw new Error(response.message);
             
             let publicWishes = response.data;
@@ -181,7 +182,14 @@
 
         } catch (error) {
             console.error('Error loading wishes:', error);
-            container.innerHTML = '<div class="flex h-full items-center justify-center"><p class="text-red-400">Failed to load wishes.</p></div>';
+            container.innerHTML = `
+                <div class="flex h-full flex-col items-center justify-center gap-4" role="alert">
+                    <p class="text-red-400">Failed to load wishes.</p>
+                    <button type="button" onclick="loadPublicWishes()" class="rounded-lg border border-primary/40 px-4 py-2 text-primary">
+                        Try again
+                    </button>
+                </div>
+            `;
         }
     }
 

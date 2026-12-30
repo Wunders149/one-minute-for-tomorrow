@@ -5,7 +5,11 @@ const Wish = require('../config/models');
 // GET all wishes (public)
 router.get('/wishes', async (req, res) => {
   try {
-    const { isPublic, limit = 50, skip = 0 } = req.query;
+    const { isPublic } = req.query;
+    const rawLimit = req.query.limit ?? 50;
+    const rawSkip = req.query.skip ?? 0;
+    const limit = Math.min(500, Math.max(1, parseInt(rawLimit, 10) || 50));
+    const skip = Math.max(0, parseInt(rawSkip, 10) || 0);
     
     const filter = {};
     if (isPublic !== undefined) {
@@ -14,8 +18,8 @@ router.get('/wishes', async (req, res) => {
 
     const wishes = await Wish.find(filter)
       .sort({ createdAt: -1 })
-      .limit(parseInt(limit))
-      .skip(parseInt(skip))
+      .limit(limit)
+      .skip(skip)
       .exec();
 
     const total = await Wish.countDocuments(filter);
@@ -25,8 +29,8 @@ router.get('/wishes', async (req, res) => {
       data: wishes,
       pagination: {
         total,
-        limit: parseInt(limit),
-        skip: parseInt(skip)
+        limit,
+        skip
       }
     });
   } catch (error) {
