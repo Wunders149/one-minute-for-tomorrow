@@ -71,6 +71,18 @@ const connectDB = async () => {
 
 // Ensure DB is connected for API routes
 app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') {
+    return next();
+  }
+
+  if (!MONGODB_URI) {
+    return res.status(503).json({
+      success: false,
+      message: 'Database configuration is missing',
+      error: 'MONGODB_URI is not configured'
+    });
+  }
+
   try {
     await connectDB();
     next();

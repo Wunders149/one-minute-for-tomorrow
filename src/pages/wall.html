@@ -75,7 +75,7 @@
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased overflow-hidden selection:bg-primary/30">
-<div class="relative flex h-screen w-full flex-col">
+<div class="mobile-screen relative flex h-screen w-full flex-col">
     <!-- TopAppBar -->
     <header class="absolute top-0 z-50 flex items-center justify-between w-full px-5 py-4 bg-background-dark pointer-events-none">
         <div class="pointer-events-auto flex items-center gap-3">
@@ -96,19 +96,19 @@
     </main>
     
     <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-background-dark px-6 py-4">
-        <div class="flex items-center justify-around max-w-md mx-auto gap-8">
-            <a href="/src/pages/index.html" class="flex flex-col items-center gap-1 opacity-40 hover:opacity-100 transition-opacity">
+    <nav aria-label="Main navigation" class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-background-dark/90 px-4 pt-2 backdrop-blur-xl">
+        <div class="flex items-stretch justify-around max-w-md mx-auto gap-2">
+            <a href="/src/pages/index.html" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-white/55 transition-colors">
                 <span class="material-symbols-outlined text-white text-[24px]">home</span>
-                <span class="text-[9px] uppercase tracking-widest text-white">Home</span>
+                <span class="text-[10px] font-medium tracking-wide">Home</span>
             </a>
-            <a href="/src/pages/index.html#landing" class="flex flex-col items-center gap-1 opacity-40 hover:opacity-100 transition-opacity">
+            <a href="/src/pages/index.html#landing" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-white/55 transition-colors">
                 <span class="material-symbols-outlined text-white text-[24px]">edit_note</span>
-                <span class="text-[9px] uppercase tracking-widest text-white">Write</span>
+                <span class="text-[10px] font-medium tracking-wide">Write</span>
             </a>
-            <button type="button" aria-current="page" class="flex flex-col items-center gap-1">
+            <button type="button" aria-current="page" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-primary">
                 <span class="material-symbols-outlined text-primary text-[24px]">grid_view</span>
-                <span class="text-[9px] uppercase tracking-widest text-primary">Wall</span>
+                <span class="text-[10px] font-medium tracking-wide">Wall</span>
             </button>
         </div>
     </nav>

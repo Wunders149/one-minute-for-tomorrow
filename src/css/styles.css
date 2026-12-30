@@ -111,6 +111,24 @@ textarea,
     outline-offset: 3px;
 }
 
+.mobile-bottom-nav {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-screen {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.mobile-nav-link[aria-current="page"] {
+    color: #ecb613;
+    background: rgba(236, 182, 19, 0.08);
+}
+
+.mobile-nav-link:active {
+    background: rgba(236, 182, 19, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

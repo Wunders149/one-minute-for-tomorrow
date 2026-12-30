@@ -87,7 +87,7 @@
 
     <!-- VIEW 1: HOME -->
     <main id="main-content" class="contents">
-    <div id="view-home" class="relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
+    <div id="view-home" class="mobile-screen relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
         <!-- Top Status Bar Area -->
         <div class="z-20 w-full h-12 flex items-center justify-end px-6"></div>
         
@@ -128,7 +128,7 @@
         </div>
         
         <!-- Actions -->
-        <div class="z-10 w-full px-6 pb-12 max-w-md mx-auto">
+        <div class="z-10 w-full px-6 pb-28 md:pb-12 max-w-md mx-auto">
             <div class="flex flex-col gap-4">
                 <button type="button" onclick="switchView('landing')" id="startWritingBtn" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
                     <span>Start Writing</span>
@@ -142,7 +142,7 @@
     </div>
 
     <!-- VIEW 2: LANDING (Motivation) -->
-    <div id="view-landing" class="hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
+    <div id="view-landing" class="mobile-screen hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-300">
         <!-- Top Bar -->
         <div class="z-10 w-full h-12 flex items-center justify-between px-6 mt-4">
             <button type="button" aria-label="Back to home" onclick="switchView('home')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
@@ -162,7 +162,7 @@
         </div>
         
         <!-- Actions -->
-        <div class="z-10 w-full px-6 pb-12 max-w-md mx-auto">
+        <div class="z-10 w-full px-6 pb-28 md:pb-12 max-w-md mx-auto">
             <button type="button" onclick="switchView('writing')" class="w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-medium rounded-xl transition-all duration-200 active:scale-[0.98]">
                 <span>Begin</span>
             </button>
@@ -170,7 +170,7 @@
     </div>
 
     <!-- VIEW 3: WRITING -->
-    <div id="view-writing" class="hidden flex h-screen w-full flex-col relative z-20">
+    <div id="view-writing" class="mobile-screen hidden flex h-screen w-full flex-col relative z-20">
         <!-- Top Bar / Timer -->
         <header class="relative z-10 w-full flex items-center justify-between px-4 py-6">
             <button type="button" aria-label="Back to introduction" onclick="switchView('landing')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-200">
@@ -183,7 +183,7 @@
         </header>
 
         <!-- Writing Area -->
-        <main class="relative z-10 flex-1 flex flex-col w-full px-4 max-w-md mx-auto">
+        <section aria-label="Write your wish" class="relative z-10 flex-1 flex flex-col w-full px-4 max-w-md mx-auto">
             <div class="flex-1 flex flex-col mt-4">
                 <textarea id="wishInput" aria-label="Your wish for tomorrow" aria-describedby="charCount" class="w-full flex-1 bg-transparent border-none p-4 font-light leading-relaxed text-white/80 placeholder:text-white/20 focus:ring-0 focus:outline-none resize-none caret-primary" placeholder="What is your one wish for tomorrow?" maxlength="200"></textarea>
                 <div class="char-count-bar" id="charCountBar"></div>
@@ -196,11 +196,11 @@
                     Done
                 </button>
             </div>
-        </main>
+        </section>
     </div>
 
     <!-- VIEW 4: VISIBILITY -->
-    <div id="view-visibility" class="hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-500">
+    <div id="view-visibility" class="mobile-screen hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-500">
         <!-- Top Bar -->
         <div class="z-10 w-full h-12 flex items-center justify-between px-6 mt-4">
             <!-- No back button to writing, as wish is already saved -->
@@ -255,7 +255,7 @@
     </div>
 
     <!-- VIEW 5: CONFIRMATION -->
-    <div id="view-confirmation" class="hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-500">
+    <div id="view-confirmation" class="mobile-screen hidden relative flex h-screen w-full flex-col justify-between overflow-hidden transition-opacity duration-500">
         <!-- Top Bar -->
         <div class="z-10 w-full h-12 flex items-center justify-between px-6 mt-4">
              <button onclick="switchView('home')" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 transition-all duration-300">
@@ -290,7 +290,7 @@
         </div>
         
         <!-- Bottom Actions -->
-        <div class="z-10 w-full px-6 pb-10 md:pb-12 max-w-md mx-auto">
+        <div class="z-10 w-full px-6 pb-28 md:pb-12 max-w-md mx-auto">
             <div class="flex flex-col gap-3">
                 <a href="/src/pages/wall.html" class="relative group w-full flex items-center justify-center h-14 bg-primary text-background-dark text-lg font-bold tracking-wide rounded-xl shadow-[0_0_20px_rgba(236,182,19,0.2)] hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] transition-all duration-300 transform active:scale-[0.98]">
                     <span class="absolute inset-0 w-full h-full bg-white/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -305,6 +305,22 @@
             </p>
         </div>
     </div>
+    <nav id="mobileNav" aria-label="Main navigation" class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background-dark/90 px-4 pt-2 backdrop-blur-xl md:hidden">
+        <div class="mx-auto flex max-w-md items-stretch justify-around gap-2">
+            <button type="button" data-nav-view="home" aria-current="page" onclick="switchView('home')" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-white/55 transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+                <span class="text-[10px] font-medium tracking-wide">Home</span>
+            </button>
+            <button type="button" data-nav-view="write" onclick="switchView('landing')" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-white/55 transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+                <span class="text-[10px] font-medium tracking-wide">Write</span>
+            </button>
+            <a href="/src/pages/wall.html" class="mobile-nav-link flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-white/55 transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+                <span class="text-[10px] font-medium tracking-wide">Wall</span>
+            </a>
+        </div>
+    </nav>
     </main>
 
 <script src="../../src/js/api.js"></script>
@@ -355,6 +371,23 @@
                 initializeConfirmation();
             }
         }
+
+        const mobileNav = document.getElementById('mobileNav');
+        if (mobileNav) {
+            const isFocusedFlow = viewName === 'writing' || viewName === 'visibility';
+            mobileNav.classList.toggle('hidden', isFocusedFlow);
+
+            const activeView = viewName === 'home' ? 'home' :
+                ['landing', 'confirmation'].includes(viewName) ? 'write' : null;
+            mobileNav.querySelectorAll('[data-nav-view]').forEach((item) => {
+                const isActive = item.dataset.navView === activeView;
+                if (isActive) {
+                    item.setAttribute('aria-current', 'page');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+        }
     }
 
     // --- HOME/COUNTDOWN LOGIC ---
@@ -373,6 +406,8 @@
             
             const btn = document.getElementById('startWritingBtn');
             if (btn) btn.classList.add('hidden');
+            const navWrite = document.querySelector('[data-nav-view="write"]');
+            if (navWrite) navWrite.classList.add('hidden');
             
             const mainHeadline = document.getElementById('mainHeadline');
             if (mainHeadline) mainHeadline.textContent = "The future is here.";
