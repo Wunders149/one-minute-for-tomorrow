@@ -35,7 +35,7 @@ one-minute-for-tomorrow/
   - **After the target year**: A cinematic "Movie Credits" crawl of the wishes left for the future.
 - **🔒 Privacy First**: Choose to share your wish on the Wall or keep it private.
 - **✨ Visual Atmosphere**: Tailored dark mode, animated stars, and procedural fireworks.
-- **⏳ New Year Countdown**: Live countdown to the year 2027.
+- **⏳ New Year Countdown**: Automatically counts down to the next New Year.
 - **💾 Persistent Backend**: All wishes are securely stored in MongoDB.
 
 ## 🚀 Quick Start

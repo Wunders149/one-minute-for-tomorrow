@@ -98,7 +98,7 @@
             </div>
 
             <!-- Countdown -->
-            <div id="countdown" class="mb-8 flex flex-col items-center" role="timer" aria-live="off" aria-label="Time remaining until 2027">
+            <div id="countdown" class="mb-8 flex flex-col items-center" role="timer" aria-live="off">
                 <p id="countdownLabel" class="text-neutral-500 dark:text-white/40 text-sm uppercase tracking-widest mb-4">Time Remaining</p>
                 <div class="flex gap-4 text-center">
                     <div class="flex flex-col min-w-[60px]">
@@ -328,8 +328,9 @@
 <script src="../../src/js/fireworks.js"></script>
 <script>
     // --- GLOBAL ---
-    const targetYear = 2027;
-    const targetDate = new Date(`${targetYear}-01-01T00:00:00`).getTime();
+    const targetYear = new Date().getFullYear() + 1;
+    const targetDate = new Date(targetYear, 0, 1).getTime();
+    document.getElementById('countdown').setAttribute('aria-label', `Time remaining until ${targetYear}`);
     
     // --- WRITING LOGIC ---
     const timerElement = document.getElementById('timer');
