@@ -31,11 +31,11 @@ one-minute-for-tomorrow/
 
 - **⏱️ 60-Second Focused Writing**: A timed environment to express what truly matters.
 - **🌌 Intelligent Wall of Tomorrow**:
-  - **Pre-2026**: A minimalist grid of hopes.
-  - **Post-2026**: An cinematic "Movie Credits" crawl of the wishes left for the future.
+  - **Before the target year**: A minimalist grid of hopes.
+  - **After the target year**: A cinematic "Movie Credits" crawl of the wishes left for the future.
 - **🔒 Privacy First**: Choose to share your wish on the Wall or keep it private.
 - **✨ Visual Atmosphere**: Tailored dark mode, animated stars, and procedural fireworks.
-- **⏳ New Year Countdown**: Live countdown to the year 2026.
+- **⏳ New Year Countdown**: Live countdown to the year 2027.
 - **💾 Persistent Backend**: All wishes are securely stored in MongoDB.
 
 ## 🚀 Quick Start

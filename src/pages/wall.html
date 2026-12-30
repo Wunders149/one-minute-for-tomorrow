@@ -47,7 +47,7 @@
             min-height: max(884px, 100dvh);
         }
         
-        /* --- MOVIE CREDITS ANIMATION (Post-2026) --- */
+        /* --- MOVIE CREDITS ANIMATION (After the target year) --- */
         .credits-mask {
             position: relative;
             height: 100%;
@@ -68,7 +68,7 @@
             animation-play-state: paused;
         }
         
-        /* --- MINIMALIST GRID (Pre-2026) --- */
+        /* --- MINIMALIST GRID (Before the target year) --- */
         .minimal-card {
             border: 1px solid rgba(255,255,255,0.05);
         }
@@ -118,6 +118,8 @@
 <script src="../../src/js/app.js"></script>
 <script src="../../src/js/fireworks.js"></script>
 <script>
+    const targetYear = 2027;
+
     document.addEventListener('DOMContentLoaded', function() {
         // Initial gentle rain
         fireworks.init({ autoRain: false }); 
@@ -137,7 +139,7 @@
     async function loadPublicWishes() {
         const container = document.getElementById('mainContainer');
         const now = new Date();
-        const isFuture = now.getFullYear() >= 2026;
+        const isFuture = now.getTime() >= new Date(`${targetYear}-01-01T00:00:00`).getTime();
 
         // Hide "Write" option in nav immediately if future
         if (isFuture) {
@@ -194,7 +196,7 @@
     }
 
     /**
-     * Renders the Minimalist Grid View (Pre-2026)
+     * Renders the Minimalist Grid View (Before the target year)
      */
     function renderGridView(container, wishes) {
         // ... (Header logic same as before) ...
@@ -204,7 +206,7 @@
         header.innerHTML = `
             <span class="material-symbols-outlined text-white/20 mb-4 text-3xl">nights_stay</span>
             <h1 class="text-3xl md:text-4xl font-light text-white mb-2">Wishes for Tomorrow</h1>
-            <p class="text-white/40 text-sm tracking-widest uppercase">Waiting for 2026</p>
+            <p class="text-white/40 text-sm tracking-widest uppercase">Waiting for ${targetYear}</p>
         `;
         container.appendChild(header);
 
@@ -235,7 +237,7 @@
     }
 
     /**
-     * Renders the Movie Credits View (Post-2026)
+     * Renders the Movie Credits View (After the target year)
      */
     function renderCreditsView(container, wishes) {
         // ... (Credits structure) ...
@@ -277,7 +279,7 @@
                     <div class="flex items-center justify-center gap-2 text-xs text-white/30 uppercase tracking-[0.2em]">
                         <span>${app.getTimeAgo(wish.createdAt)}</span>
                         <span class="w-1 h-1 bg-primary rounded-full"></span>
-                        <span>2025</span>
+                        <span>${new Date(wish.createdAt).getFullYear()}</span>
                     </div>
                 `;
                 content.appendChild(el);

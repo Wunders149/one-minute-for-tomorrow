@@ -98,7 +98,7 @@
             </div>
 
             <!-- Countdown -->
-            <div id="countdown" class="mb-8 flex flex-col items-center" role="timer" aria-live="off" aria-label="Time remaining until 2026">
+            <div id="countdown" class="mb-8 flex flex-col items-center" role="timer" aria-live="off" aria-label="Time remaining until 2027">
                 <p id="countdownLabel" class="text-neutral-500 dark:text-white/40 text-sm uppercase tracking-widest mb-4">Time Remaining</p>
                 <div class="flex gap-4 text-center">
                     <div class="flex flex-col min-w-[60px]">
@@ -312,7 +312,8 @@
 <script src="../../src/js/fireworks.js"></script>
 <script>
     // --- GLOBAL ---
-    const targetDate = new Date('2026-01-01T00:00:00').getTime();
+    const targetYear = 2027;
+    const targetDate = new Date(`${targetYear}-01-01T00:00:00`).getTime();
     
     // --- WRITING LOGIC ---
     const timerElement = document.getElementById('timer');
@@ -368,7 +369,7 @@
             document.getElementById('seconds').textContent = "00";
             
             const countdownLabel = document.getElementById('countdownLabel');
-            if (countdownLabel) countdownLabel.textContent = "Welcome to 2026";
+            if (countdownLabel) countdownLabel.textContent = `Welcome to ${targetYear}`;
             
             const btn = document.getElementById('startWritingBtn');
             if (btn) btn.classList.add('hidden');
